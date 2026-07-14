@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category</title>
+    <link rel="icon" type="image/x-icon" href="img/jbees_fav_icon.jpeg">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=UnifrakturMaguntia&display=swap"
+        rel="stylesheet" />
+    <link href="output.css" rel="stylesheet" />
+    <link rel="stylesheet" href="input.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="overflow-x-hidden">
+    <div class="container">
+        <!-- Announcement Bar -->
+        <div class="bar bg-navy-9 flex justify-center items-center w-screen h-6">
+            <p class="text-honey-3 text-[10px] font-arch tracking-[0.2em] font-bold">
+                FREE LOCAL PICKUP AT GRATIOT · NEW JORDAN CRAIG IN STORE NOW
+            </p>
+        </div>
+
+        <!-- Navbar -->
+        <nav class="h-20 w-screen bg-cream flex items-center justify-between relative z-50 px-4 md:px-0">
+
+            <!-- LEFT SIDE: LOGO CONTAINER -->
+            <div class="logo w-2/3 md:w-1/4 flex justify-start md:justify-center items-center h-full">
+                <img style="height: 60px; border-radius: 5px;" src="img/jbeeslogo.jpeg" alt="Jbees Detroit">
+            </div>
+
+            <!-- MOBILE ACTIONS TRAY (Hidden on Desktop) -->
+            <div class="flex items-center gap-4 md:hidden">
+                <!-- Cart Icon for Mobile -->
+                <a href="#" class="text-honey-6 relative">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 640 512">
+                        <path
+                            d="M0 8C0-5.3 10.7-16 24-16l45.3 0c27.1 0 50.3 19.4 55.1 46l.4 2 187.2 0 0 102.1-31-31c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c9.4 9.4 24.6 9.4 33.9 0l72-72c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-31 31 0-102.1 177.4 0c20 0 35.1 18.2 31.4 37.9L537.8 235.8c-5.7 30.3-32.1 52.2-62.9 52.2l-303.6 0 5.1 28.3c2.1 11.4 12 19.7 23.6 19.7L456 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-255.9 0c-34.8 0-64.6-24.9-70.8-59.1L77.2 38.6c-.7-3.8-4-6.6-7.9-6.6L24 32C10.7 32 0 21.3 0 8zM160 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm224 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z" />
+                    </svg>
+                </a>
+
+                <!-- HIDDEN CHECKBOX INTERACTION KEY -->
+                <input type="checkbox" id="mobile-menu-toggle" class="peer hidden" />
+
+                <!-- HAMBURGER MENU BUTTON -->
+                <label for="mobile-menu-toggle" class="cursor-pointer text-navy flex flex-col gap-1 z-50">
+                    <span
+                        class="w-6 h-0.5 bg-navy transition-all duration-300 origin-center peer-checked:rotate-45 peer-checked:translate-y-1.5"></span>
+                    <span class="w-6 h-0.5 bg-navy transition-all duration-300 peer-checked:opacity-0"></span>
+                    <span
+                        class="w-6 h-0.5 bg-navy transition-all duration-300 origin-center peer-checked:-rotate-45 peer-checked:-translate-y-1.5"></span>
+                </label>
+
+                <!-- PORTAL MOBILE DRAWER SLIDE-OUT -->
+                <div
+                    class="fixed inset-y-0 right-0 w-64 bg-cream border-l border-cream-6/30 p-8 flex flex-col gap-6 z-40 transform translate-x-full peer-checked:translate-x-0 transition-transform duration-300 shadow-xl">
+                    <div class="flex flex-col gap-5 font-arch font-bold text-sm tracking-wider mt-12 text-navy">
+                        <a href="index.html" class="hover:text-honey-6">HOME</a>
+                        <!-- Accordion style mobile dropdown container -->
+                        <div class="flex flex-col gap-2">
+                            <span class="text-navy-3 text-xs tracking-widest font-black uppercase">CATEGORIES</span>
+                            <div class="pl-4 flex flex-col gap-2 border-l border-cream-6/40 text-xs">
+                                <a href="category.html" class="hover:text-honey-6">MEN</a>
+                                <a href="category.html" class="hover:text-honey-6">WOMEN</a>
+                                <a href="category.html" class="hover:text-honey-6">NEW ARRIVALS</a>
+                            </div>
+                        </div>
+                        <a href="#" class="hover:text-honey-6">OUR STORY</a>
+                        <a href="#" class="hover:text-honey-6">JOURNAL</a>
+                        <a href="#" class="hover:text-honey-6">CONTACT US</a>
+                        <a href="#" class="hover:text-honey-6">VISIT</a>
+                        <hr class="border-cream-6/20 my-2" />
+                        <a href="#" class="text-honey-6 text-xs tracking-widest">SEARCH</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTER NAVIGATION LINKS (Hidden on Mobile, Displayed Flex on Desktop) -->
+            <div
+                class="navbar hidden md:flex w-1/2 text-navy font-arch font-bold text-xs tracking-widest justify-evenly items-center h-full">
+
+                <div class="nav-item pb-1">
+                    <a href="index.html">HOME</a>
+                </div>
+
+                <!-- HOVER DROPDOWN-->
+                <div class="relative  h-full flex items-center group cursor-pointer">
+                    <a href="category.html"
+                        class="group-hover:text-honey-6 transition-colors active nav-item">CATEGORIES</a>
+
+                    <!-- Dropdown Menu Box -->
+                    <div
+                        class="absolute top-20 left-1/2 -translate-x-1/2 w-48 bg-white border border-cream-6/20 shadow-lg p-4 flex flex-col gap-3 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50">
+                        <a href="category.html" class="hover:text-honey-6 font-medium text-xs tracking-wide">MEN</a>
+                        <a href="category.html" class="hover:text-honey-6 font-medium text-xs tracking-wide">WOMEN</a>
+                        <a href="category.html" class="hover:text-honey-6 font-medium text-xs tracking-wide">NEW
+                            ARRIVALS</a>
+                    </div>
+                </div>
+
+                <div class="nav-item hover:text-honey-6 transition-colors">
+                    <a href="#">OUR STORY</a>
+                </div>
+
+                <div class="nav-item hover:text-honey-6 transition-colors">
+                    <a href="#">JOURNAL</a>
+                </div>
+
+                <div class="nav-item hover:text-honey-6 transition-colors">
+                    <a href="#">CONTACT US</a>
+                </div>
+
+                <div class="nav-item hover:text-honey-6 transition-colors">
+                    <a href="#">VISIT</a>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: SEARCH & CART TRIPLE ACTIONS (Hidden on Mobile) -->
+            <div
+                class="search_cart hidden md:flex w-1/4 pr-16 lg:pr-20 justify-end items-center gap-5 text-xs font-arch text-honey-6 font-bold">
+                <a href="#" class="hover:text-navy transition-colors">SEARCH</a>
+                <a href="#" class="hover:text-navy transition-colors">CART</a>
+                <svg class="h-5 w-5 text-honey-6 cursor-pointer hover:text-navy transition-colors" fill="currentColor"
+                    viewBox="0 0 640 512">
+                    <path
+                        d="M0 8C0-5.3 10.7-16 24-16l45.3 0c27.1 0 50.3 19.4 55.1 46l.4 2 187.2 0 0 102.1-31-31c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c9.4 9.4 24.6 9.4 33.9 0l72-72c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-31 31 0-102.1 177.4 0c20 0 35.1 18.2 31.4 37.9L537.8 235.8c-5.7 30.3-32.1 52.2-62.9 52.2l-303.6 0 5.1 28.3c2.1 11.4 12 19.7 23.6 19.7L456 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-255.9 0c-34.8 0-64.6-24.9-70.8-59.1L77.2 38.6c-.7-3.8-4-6.6-7.9-6.6L24 32C10.7 32 0 21.3 0 8zM160 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0 wartimezm224 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z" />
+                </svg>
+            </div>
+        </nav>
+        <div class="h-4 w-screen">
+
+        </div>
+        <div class="w-screen bg-paper block" style="height: 10px"></div>
+
+        <header class="w-screen bg-paper px-6 md:px-16 flex justify-center">
+            <div class="w-full max-w-7xl flex flex-col items-start text-left mt-0">
+
+                <span class="font-mono text-[10px] text-navy-3 tracking-widest uppercase mb-4">
+                    <a href="index.html" class="hover:text-honey">Home</a> &nbsp;/&nbsp;
+                    <a href="#" class="hover:text-honey">Shop</a> &nbsp;/&nbsp;
+                    <span class="text-navy">Denim</span>
+                </span>
+
+                <h1 class="font-anton text-navy text-5xl md:text-6xl uppercase tracking-wider mb-6">Denim</h1>
+
+                <div class="w-full flex justify-between items-center border-b border-cream-6/20 pb-4 mb-8">
+                    <span class="font-mono text-navy-3 text-xs tracking-widest uppercase">51 Styles</span>
+
+                    <div class="relative group inline-block z-30">
+                        <button
+                            class="bg-white border border-cream-6/40 text-navy font-mono text-xs font-bold tracking-widest uppercase px-5 py-2.5 flex items-center gap-3 cursor-pointer group-hover:border-navy transition-colors select-none">
+                            <span id="currentSortLabel">Sort: Newest</span>
+                            <span class="text-[9px] transition-transform duration-200 group-hover:rotate-180">▼</span>
+                        </button>
+
+                        <div
+                            class="absolute right-0 top-full min-w-max bg-white border border-cream-6/20 shadow-lg flex flex-col items-start opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-150 z-50">
+                            <button
+                                class="sort-option w-full text-left px-6 py-2 text-navy font-mono text-xs font-bold tracking-widest uppercase hover:bg-cream/40 hover:text-honey transition-colors cursor-pointer border-b border-cream-6/10 whitespace-nowrap"
+                                data-value="Newest">
+                                Newest
+                            </button>
+                            <button
+                                class="sort-option w-full text-left px-6 py-2 text-navy font-mono text-xs font-bold tracking-widest uppercase hover:bg-cream/40 hover:text-honey transition-colors cursor-pointer border-b border-cream-6/10 whitespace-nowrap"
+                                data-value="Price: Low to High">
+                                Price: Low to High
+                            </button>
+                            <button
+                                class="sort-option w-full text-left px-6 py-2 text-navy font-mono text-xs font-bold tracking-widest uppercase hover:bg-cream/40 hover:text-honey transition-colors cursor-pointer border-b border-cream-6/10 whitespace-nowrap"
+                                data-value="Price: High to Low">
+                                Price: High to Low
+                            </button>
+                            <button
+                                class="sort-option w-full text-left px-6 py-2 text-navy font-mono text-xs font-bold tracking-widest uppercase hover:bg-cream/40 hover:text-honey transition-colors cursor-pointer whitespace-nowrap"
+                                data-value="Best Sellers">
+                                Best Sellers
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- MAIN GRID CONTAINER LAYOUT -->
+        <main class="w-screen bg-paper pb-20 px-6 md:px-16 flex justify-center">
+
+            <div class="w-full max-w-7xl flex flex-row items-start gap-8" style="display: flex; flex-direction: row;">
+
+                <aside class="flex flex-col gap-8 text-left shrink-0" style="width: 22%;">
+
+                    <div class="w-full border-b border-cream-6/10 pb-6 flex flex-col items-start">
+                        <h4 class="font-arch text-navy font-black text-xs tracking-[0.15em] uppercase mb-4">Brand</h4>
+                        <div class="flex flex-col gap-3 font-mono text-xs text-navy font-medium tracking-wide">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" checked
+                                    class="w-3.5 h-3.5 accent-honey border border-cream-6/40 cursor-pointer" />
+                                <span>True Religion (14)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox"
+                                    class="w-3.5 h-3.5 accent-honey border border-cream-6/40 cursor-pointer" />
+                                <span>Jordan Craig (22)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox"
+                                    class="w-3.5 h-3.5 accent-honey border border-cream-6/40 cursor-pointer" />
+                                <span>Waimea (9)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox"
+                                    class="w-3.5 h-3.5 accent-honey border border-cream-6/40 cursor-pointer" />
+                                <span>Argonaut (6)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="w-full border-b border-cream-6/10 pb-6 flex flex-col items-start">
+                        <h4 class="font-arch text-navy font-black text-xs tracking-[0.15em] uppercase mb-4">Fit</h4>
+                        <div class="flex flex-col gap-3 font-mono text-xs text-navy font-medium tracking-wide">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox"
+                                    class="w-3.5 h-3.5 accent-honey border border-cream-6/40 cursor-pointer" />
+                                <span>Slim straight</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox"
+                                    class="w-3.5 h-3.5 accent-honey border border-cream-6/40 cursor-pointer" />
+                                <span>Relaxed</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox"
+                                    class="w-3.5 h-3.5 accent-honey border border-cream-6/40 cursor-pointer" />
+                                <span>Stacked</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="w-full flex flex-col items-start">
+                        <h4 class="font-arch text-navy font-black text-xs tracking-[0.15em] uppercase mb-4">Price</h4>
+                        <div class="w-full px-1 mb-3">
+                            <div class="relative w-full h-1 bg-cream-4 rounded-full">
+                                <div class="absolute left-4 right-12 h-full bg-honey rounded-full"></div>
+                                <div
+                                    class="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-navy border-2 border-paper cursor-pointer shadow-sm">
+                                </div>
+                                <div
+                                    class="absolute right-12 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-navy border-2 border-paper cursor-pointer shadow-sm">
+                                </div>
+                            </div>
+                        </div>
+                        <span class="font-mono text-navy font-bold text-xs tracking-wider">$40 — $160</span>
+                    </div>
+
+                </aside>
+
+                <div class="flex flex-col gap-12" style="width: 78%;">
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 w-full">
+
+                        <a href="product.html" class="flex flex-col w-full group text-left">
+                            <div
+                                class="relative aspect-3/4 w-full bg-navy-1 border border-cream-6/30 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="img/img1.png" alt="Product"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                <span
+                                    class="absolute top-4 left-4 bg-honey text-navy font-arch font-black text-[10px] tracking-widest uppercase px-2 py-1 z-20">New</span>
+                            </div>
+                            <h4 class="font-arch text-navy font-bold text-xs tracking-wide mb-0.5 uppercase">Ricky Flap
+                                Straight</h4>
+                            <p class="font-arch text-navy-3 text-[11px] tracking-wider mb-1.5 uppercase">True Religion
+                            </p>
+                            <span class="font-mono text-navy font-bold text-xs">$129.00</span>
+                        </a>
+
+                        <a href="product.html" class="flex flex-col w-full group text-left">
+                            <div
+                                class="relative aspect-3/4 w-full bg-navy border border-cream-6/30 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="img/img1.png" alt="Product"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <h4 class="font-arch text-navy font-bold text-xs tracking-wide mb-0.5 uppercase">Sean
+                                Stacked Denim</h4>
+                            <p class="font-arch text-navy-3 text-[11px] tracking-wider mb-1.5 uppercase">Jordan Craig
+                            </p>
+                            <span class="font-mono text-navy font-bold text-xs">$74.00</span>
+                        </a>
+
+                        <a href="product.html" class="flex flex-col w-full group text-left">
+                            <div
+                                class="relative aspect-3/4 w-full bg-cream border border-cream-6/30 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="img/img1.png" alt="Product"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <h4 class="font-arch text-navy font-bold text-xs tracking-wide mb-0.5 uppercase">Aaron
+                                Relaxed Wash</h4>
+                            <p class="font-arch text-navy-3 text-[11px] tracking-wider mb-1.5 uppercase">Jordan Craig
+                            </p>
+                            <span class="font-mono text-navy font-bold text-xs">$68.00</span>
+                        </a>
+
+                        <a href="product.html" class="flex flex-col w-full group text-left">
+                            <div
+                                class="relative aspect-3/4 w-full bg-cream-6 border border-cream-6/30 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="img/img1.png" alt="Product"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <h4 class="font-arch text-navy font-bold text-xs tracking-wide mb-0.5 uppercase">Rope Stitch
+                                Slim</h4>
+                            <p class="font-arch text-navy-3 text-[11px] tracking-wider mb-1.5 uppercase">True Religion
+                            </p>
+                            <span class="font-mono text-navy font-bold text-xs">$99.00</span>
+                        </a>
+
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 w-full">
+
+                        <a href="product.html" class="flex flex-col w-full group text-left">
+                            <div
+                                class="relative aspect-3/4 w-full bg-navy-1 border border-cream-6/30 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="img/img1.png" alt="Product"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                <span
+                                    class="absolute top-4 left-4 bg-honey text-navy font-arch font-black text-[10px] tracking-widest uppercase px-2 py-1 z-20">New</span>
+                            </div>
+                            <h4 class="font-arch text-navy font-bold text-xs tracking-wide mb-0.5 uppercase">Ricky Flap
+                                Straight</h4>
+                            <p class="font-arch text-navy-3 text-[11px] tracking-wider mb-1.5 uppercase">True Religion
+                            </p>
+                            <span class="font-mono text-navy font-bold text-xs">$129.00</span>
+                        </a>
+
+                        <a href="product.html" class="flex flex-col w-full group text-left">
+                            <div
+                                class="relative aspect-3/4 w-full bg-navy border border-cream-6/30 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="img/img1.png" alt="Product"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <h4 class="font-arch text-navy font-bold text-xs tracking-wide mb-0.5 uppercase">Sean
+                                Stacked Denim</h4>
+                            <p class="font-arch text-navy-3 text-[11px] tracking-wider mb-1.5 uppercase">Jordan Craig
+                            </p>
+                            <span class="font-mono text-navy font-bold text-xs">$74.00</span>
+                        </a>
+
+                        <a href="product.html" class="flex flex-col w-full group text-left">
+                            <div
+                                class="relative aspect-3/4 w-full bg-cream border border-cream-6/30 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="img/img1.png" alt="Product"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <h4 class="font-arch text-navy font-bold text-xs tracking-wide mb-0.5 uppercase">Aaron
+                                Relaxed Wash</h4>
+                            <p class="font-arch text-navy-3 text-[11px] tracking-wider mb-1.5 uppercase">Jordan Craig
+                            </p>
+                            <span class="font-mono text-navy font-bold text-xs">$68.00</span>
+                        </a>
+
+                        <a href="product.html" class="flex flex-col w-full group text-left">
+                            <div
+                                class="relative aspect-3/4 w-full bg-cream-6 border border-cream-6/30 flex items-center justify-center mb-4 overflow-hidden">
+                                <img src="img/img1.png" alt="Product"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <h4 class="font-arch text-navy font-bold text-xs tracking-wide mb-0.5 uppercase">Rope Stitch
+                                Slim</h4>
+                            <p class="font-arch text-navy-3 text-[11px] tracking-wider mb-1.5 uppercase">True Religion
+                            </p>
+                            <span class="font-mono text-navy font-bold text-xs">$99.00</span>
+                        </a>
+
+                    </div>
+
+                    <div class="w-full flex justify-center items-center gap-2 mt-8 mb-8">
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center bg-navy-9 border border-navy-9 text-paper font-mono text-xs font-bold transition-all select-none">
+                            1
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center bg-transparent border border-cream-6/30 text-navy font-mono text-xs font-bold hover:border-navy transition-all select-none">
+                            2
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center bg-transparent border border-cream-6/30 text-navy font-mono text-xs font-bold hover:border-navy transition-all select-none">
+                            3
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer
+            class="w-screen bg-navy-9 text-paper pt-16 pb-8 px-6 md:px-16 border-t border-cream-6/10 flex justify-center items-center">
+            <div class="w-full max-w-7xl flex flex-col">
+
+                <!-- TOP MAIN FOOTER CONTENT COLUMNS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 mb-16">
+
+                    <!-- COLUMN 1 -->
+                    <div class="lg:col-span-5 flex flex-col items-start text-left">
+                        <h2 class="font-anton text-3xl md:text-4xl uppercase tracking-wider mb-4 text-paper">
+                            Jbees Detroit
+                        </h2>
+                        <p class="font-dm text-navy-1 text-sm leading-relaxed max-w-sm">
+                            Fresh is a Detroit tradition. Est. 2005 at 7 Mile & Gratiot.
+                        </p>
+                        <!-- SOCIAL MEDIA VECTOR ICON TRAY -->
+                        <div class="flex items-center gap-4 text-navy-1 mt-6">
+                            <!-- Instagram -->
+                            <a href="#" class="hover:text-honey transition-colors" aria-label="Instagram">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <!-- Facebook -->
+                            <a href="#" class="hover:text-honey transition-colors" aria-label="Facebook">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                            <!-- TikTok / Custom Abstract Music Note Shape -->
+                            <a href="#" class="hover:text-honey transition-colors" aria-label="TikTok">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 2 -->
+                    <div class="lg:col-span-2 flex flex-col items-start text-left">
+                        <h4 class="font-arch text-honey font-bold text-xs tracking-[0.2em] uppercase mb-4">
+                            Shop
+                        </h4>
+                        <ul class="flex flex-col gap-2.5 font-dm text-sm text-navy-1">
+                            <li><a href="#" class="hover:text-honey transition-colors">New arrivals</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Brands</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Denim</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Footwear</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- COLUMN 3 -->
+                    <div class="lg:col-span-2 flex flex-col items-start text-left">
+                        <h4 class="font-arch text-honey font-bold text-xs tracking-[0.2em] uppercase mb-4">
+                            Store
+                        </h4>
+                        <ul class="flex flex-col gap-2.5 font-dm text-sm text-navy-1">
+                            <li><a href="#" class="hover:text-honey transition-colors">Visit us</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Holds & layaway</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Returns</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- COLUMN 4 -->
+                    <div class="lg:col-span-3 flex flex-col items-start text-left">
+                        <h4 class="font-arch text-honey font-bold text-xs tracking-[0.2em] uppercase mb-4">
+                            Connect
+                        </h4>
+                        <ul class="flex flex-col gap-2.5 font-dm text-sm text-navy-1 mb-5">
+                            <li><a href="#" class="hover:text-honey transition-colors">Instagram</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Text club</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Journal</a></li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="w-full border-t border-cream-6/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[11px] text-navy-3 tracking-widest uppercase">
+                    <!-- Left Info -->
+                    <div>
+                        © 2026 HIA INC. &nbsp;·&nbsp; JBEES DETROIT
+                    </div>
+                    <!-- Right Info -->
+                    <div class="text-center sm:text-right">
+                        14469 GRATIOT AVE &nbsp;·&nbsp; DETROIT MI
+                    </div>
+                </div>
+
+            </div>
+        </footer>
+    </div>
+
+
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const sortLabel = document.getElementById("currentSortLabel");
+            const sortOptions = document.querySelectorAll(".sort-option");
+
+            if (sortLabel && sortOptions.length > 0) {
+                sortOptions.forEach((option) => {
+                    option.addEventListener("click", () => {
+                        const selectedValue = option.getAttribute("data-value");
+
+                        // Update button text display state
+                        sortLabel.textContent = `Sort: ${selectedValue}`;
+
+                        // Optional: Console log hook to verify option data capture
+                        console.log(`Sorting protocol initiated for: ${selectedValue}`);
+
+                        // TODO: Add your custom code here to re-order your grid cards array
+                    });
+                });
+            }
+        });
+
+    </script>
+</body>
+
+</html>

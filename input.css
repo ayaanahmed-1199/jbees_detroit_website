@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  /* Registering your colors seamlessly into the v4 utility system */
+  --color-navy: #0B2545;
+  --color-navy-9: #061830;
+  --color-navy-5: #1E3D66;
+  --color-navy-3: #4A6694;
+  --color-navy-1: #9FB2CC;
+  
+  --color-cream: #F4EBD5;
+  --color-paper: #FBF7EC;
+  --color-cream-4: #E7D9B8;
+  --color-cream-6: #D2BD92;
+  
+  --color-honey: #E5A100;
+  --color-honey-6: #B87E00;
+  --color-honey-3: #F2C44F;
+
+  /* Registering your fonts */
+  --font-anton: 'Anton', sans-serif;
+  --font-arch: 'Archivo', sans-serif;
+  --font-dm: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "jbees-detroit-website",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "npx tailwindcss -i ./input.css -o ./output.css --minify"
+  },
+
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.2",
+    "tailwindcss": "^4.3.2"
+  }
+}

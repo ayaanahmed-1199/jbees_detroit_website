@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+    <link rel="icon" type="image/x-icon" href="img/jbees_fav_icon.jpeg">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=UnifrakturMaguntia&display=swap"
+        rel="stylesheet" />
+    <link href="output.css" rel="stylesheet" />
+    <link rel="stylesheet" href="input.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="overflow-x-hidden">
+    <div class="container ">
+        <!-- Announcement Bar -->
+        <div class="bar bg-navy-9 flex justify-center items-center w-screen h-6">
+            <p class="text-honey-3 text-[10px] font-arch tracking-[0.2em] font-bold">
+                FREE LOCAL PICKUP AT GRATIOT · NEW JORDAN CRAIG IN STORE NOW
+            </p>
+        </div>
+
+        <!-- Navbar -->
+        <nav class="h-20 w-screen bg-cream flex items-center justify-between relative z-50 px-4 md:px-0">
+
+            <!-- LEFT SIDE: LOGO CONTAINER -->
+            <div class="logo w-2/3 md:w-1/4 flex justify-start md:justify-center items-center h-full">
+                <img style="height: 60px; border-radius: 5px;" src="img/jbeeslogo.jpeg" alt="Jbees Detroit">
+            </div>
+
+            <!-- MOBILE ACTIONS TRAY (Hidden on Desktop) -->
+            <div class="flex items-center gap-4 md:hidden">
+                <!-- Cart Icon for Mobile -->
+                <a href="#" class="text-honey-6 relative">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 640 512">
+                        <path
+                            d="M0 8C0-5.3 10.7-16 24-16l45.3 0c27.1 0 50.3 19.4 55.1 46l.4 2 187.2 0 0 102.1-31-31c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c9.4 9.4 24.6 9.4 33.9 0l72-72c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-31 31 0-102.1 177.4 0c20 0 35.1 18.2 31.4 37.9L537.8 235.8c-5.7 30.3-32.1 52.2-62.9 52.2l-303.6 0 5.1 28.3c2.1 11.4 12 19.7 23.6 19.7L456 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-255.9 0c-34.8 0-64.6-24.9-70.8-59.1L77.2 38.6c-.7-3.8-4-6.6-7.9-6.6L24 32C10.7 32 0 21.3 0 8zM160 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm224 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z" />
+                    </svg>
+                </a>
+
+                <!-- HIDDEN CHECKBOX INTERACTION KEY -->
+                <input type="checkbox" id="mobile-menu-toggle" class="peer hidden" />
+
+                <!-- HAMBURGER MENU BUTTON -->
+                <label for="mobile-menu-toggle" class="cursor-pointer text-navy flex flex-col gap-1 z-50">
+                    <span
+                        class="w-6 h-0.5 bg-navy transition-all duration-300 origin-center peer-checked:rotate-45 peer-checked:translate-y-1.5"></span>
+                    <span class="w-6 h-0.5 bg-navy transition-all duration-300 peer-checked:opacity-0"></span>
+                    <span
+                        class="w-6 h-0.5 bg-navy transition-all duration-300 origin-center peer-checked:-rotate-45 peer-checked:-translate-y-1.5"></span>
+                </label>
+
+                <!-- PORTAL MOBILE DRAWER SLIDE-OUT (Controlled completely by the peer checkbox state above) -->
+                <div
+                    class="fixed inset-y-0 right-0 w-64 bg-cream border-l border-cream-6/30 p-8 flex flex-col gap-6 z-40 transform translate-x-full peer-checked:translate-x-0 transition-transform duration-300 shadow-xl">
+                    <div class="flex flex-col gap-5 font-arch font-bold text-sm tracking-wider mt-12 text-navy">
+                        <a href="index.html" class="hover:text-honey-6">HOME</a>
+                        <!-- Accordion style mobile dropdown container -->
+                        <div class="flex flex-col gap-2">
+                            <span class="text-navy-3 text-xs tracking-widest font-black uppercase">CATEGORIES</span>
+                            <div class="pl-4 flex flex-col gap-2 border-l border-cream-6/40 text-xs">
+                                <a href="category.html" class="hover:text-honey-6">MEN</a>
+                                <a href="category.html" class="hover:text-honey-6">WOMEN</a>
+                                <a href="category.html" class="hover:text-honey-6">NEW ARRIVALS</a>
+                            </div>
+                        </div>
+                        <a href="#" class="hover:text-honey-6">OUR STORY</a>
+                        <a href="#" class="hover:text-honey-6">JOURNAL</a>
+                        <a href="#" class="hover:text-honey-6">CONTACT US</a>
+                        <a href="#" class="hover:text-honey-6">VISIT</a>
+                        <hr class="border-cream-6/20 my-2" />
+                        <a href="#" class="text-honey-6 text-xs tracking-widest">SEARCH</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTER NAVIGATION LINKS (Hidden on Mobile, Displayed Flex on Desktop) -->
+            <div
+                class="navbar hidden md:flex w-1/2 text-navy font-arch font-bold text-xs tracking-widest justify-evenly items-center h-full">
+
+                <div class="nav-item active pb-1">
+                    <a href="index.html">HOME</a>
+                </div>
+
+                <!-- HOVER DROPDOWN (Uses Tailwind's native 'group' behavior instead of raw CSS files) -->
+                <div class="relative h-full flex items-center group cursor-pointer">
+                    <a href="category.html" class="group-hover:text-honey-6 transition-colors">CATEGORIES</a>
+
+                    <!-- Dropdown Menu Box -->
+                    <div
+                        class="absolute top-20 left-1/2 -translate-x-1/2 w-48 bg-white border border-cream-6/20 shadow-lg p-4 flex flex-col gap-3 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50">
+                        <a href="category.html" class="hover:text-honey-6 font-medium text-xs tracking-wide">MEN</a>
+                        <a href="category.html" class="hover:text-honey-6 font-medium text-xs tracking-wide">WOMEN</a>
+                        <a href="category.html" class="hover:text-honey-6 font-medium text-xs tracking-wide">NEW ARRIVALS</a>
+                    </div>
+                </div>
+
+                <div class="nav-item hover:text-honey-6 transition-colors">
+                    <a href="#">OUR STORY</a>
+                </div>
+
+                <div class="nav-item hover:text-honey-6 transition-colors">
+                    <a href="#">JOURNAL</a>
+                </div>
+
+                <div class="nav-item hover:text-honey-6 transition-colors">
+                    <a href="#">CONTACT US</a>
+                </div>
+
+                <div class="nav-item hover:text-honey-6 transition-colors">
+                    <a href="#">VISIT</a>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: SEARCH & CART TRIPLE ACTIONS (Hidden on Mobile) -->
+            <div
+                class="search_cart hidden md:flex w-1/4 pr-16 lg:pr-20 justify-end items-center gap-5 text-xs font-arch text-honey-6 font-bold">
+                <a href="#" class="hover:text-navy transition-colors">SEARCH</a>
+                <a href="#" class="hover:text-navy transition-colors">CART</a>
+                <svg class="h-5 w-5 text-honey-6 cursor-pointer hover:text-navy transition-colors" fill="currentColor"
+                    viewBox="0 0 640 512">
+                    <path
+                        d="M0 8C0-5.3 10.7-16 24-16l45.3 0c27.1 0 50.3 19.4 55.1 46l.4 2 187.2 0 0 102.1-31-31c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c9.4 9.4 24.6 9.4 33.9 0l72-72c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-31 31 0-102.1 177.4 0c20 0 35.1 18.2 31.4 37.9L537.8 235.8c-5.7 30.3-32.1 52.2-62.9 52.2l-303.6 0 5.1 28.3c2.1 11.4 12 19.7 23.6 19.7L456 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-255.9 0c-34.8 0-64.6-24.9-70.8-59.1L77.2 38.6c-.7-3.8-4-6.6-7.9-6.6L24 32C10.7 32 0 21.3 0 8zM160 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0 wartimezm224 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z" />
+                </svg>
+            </div>
+        </nav>
+
+        <!-- PRODUCT DETAIL SECTION -->
+        <section class="w-screen bg-paper py-12 px-6 md:px-16 flex justify-center items-center">
+
+            <!-- CHANGED FROM lg:flex-row TO md:flex-row TO FIT ON LAPTOP SCREENS -->
+            <div class="w-full max-w-7xl flex flex-col md:flex-row items-start gap-12">
+
+                <!-- LEFT SIDE: GALLERY PACK -->
+                <div class="w-full md:w-[45%] max-w-lg flex flex-col gap-4 shrink-0 mx-auto md:mx-0">
+                    <!-- Main Large Hero Image Showcase Slot -->
+                    <div
+                        class="relative aspect-square w-full bg-navy-1 border border-cream-6/20 overflow-hidden flex items-center justify-center">
+                        <img id="mainProductImage" src="img/img1.png" alt="Main View"
+                            class="absolute inset-0 w-full h-full object-cover" />
+                    </div>
+
+                    <!-- Thumbnail Selection Row Array -->
+                    <div id="thumbnailContainer" class="flex gap-4 w-full">
+                        <div
+                            class="thumb-item flex-1 aspect-square bg-navy border-2 border-honey cursor-pointer relative overflow-hidden">
+                            <img src="img/img1.png" class="absolute inset-0 w-full h-full object-cover" />
+                        </div>
+                        <div
+                            class="thumb-item flex-1 aspect-square bg-cream border border-cream-6/20 cursor-pointer relative overflow-hidden hover:border-cream-6 transition-colors">
+                            <img src="img/img2.png" class="absolute inset-0 w-full h-full object-cover" />
+                        </div>
+                        <div
+                            class="thumb-item flex-1 aspect-square bg-cream-4 border border-cream-6/20 cursor-pointer relative overflow-hidden hover:border-cream-6 transition-colors">
+                            <img src="img/img3.png" class="absolute inset-0 w-full h-full object-cover" />
+                        </div>
+                        <div
+                            class="thumb-item flex-1 aspect-square bg-navy-9 border border-cream-6/20 cursor-pointer relative overflow-hidden hover:border-cream-6 transition-colors">
+                            <img src="img/img4.png" class="absolute inset-0 w-full h-full object-cover" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: DETAILS PANEL  -->
+                <div class="w-full md:w-1/2 flex flex-col items-start text-left">
+
+                    <!-- BRAND & TITLE -->
+                    <span class="font-arch text-honey font-bold text-xs md:text-sm tracking-[0.2em] uppercase mb-1">
+                        Jordan Craig
+                    </span>
+                    <h1 class="font-anton text-navy text-4xl md:text-5xl uppercase tracking-wide mb-3">
+                        Sugar Hill Varsity Jacket
+                    </h1>
+                    <span class="font-mono text-navy font-bold text-2xl tracking-tight mb-6 block">
+                        $148.00
+                    </span>
+
+                    <p class="font-dm text-navy-3 text-sm leading-relaxed mb-8 max-w-xl">
+                        Wool-blend body, vegan leather sleeves, chenille patching. The one everybody asks about at the
+                        counter.
+                    </p>
+
+                    <!-- COLOR SELECTION -->
+                    <div class="w-full mb-6">
+                        <span class="font-mono text-navy text-[11px] font-bold tracking-widest uppercase block mb-3">
+                            Color — <span class="text-navy-3 font-normal">Navy/Cream</span>
+                        </span>
+                        <div class="flex items-center gap-3">
+                            <button
+                                class="w-7 h-7 rounded-full bg-navy border-2 border-paper ring-2 ring-navy-9 focus:outline-none cursor-pointer"></button>
+                            <button
+                                class="w-7 h-7 rounded-full bg-[#3B2F2F] border border-cream-6/30 focus:outline-none cursor-pointer"></button>
+                            <button
+                                class="w-7 h-7 rounded-full bg-[#801818] border border-cream-6/30 focus:outline-none cursor-pointer"></button>
+                        </div>
+                    </div>
+
+                    <div class="w-full mb-8">
+                        <span
+                            class="font-mono text-navy text-[11px] font-bold tracking-widest uppercase block mb-3">Size</span>
+                        <!-- Size Container -->
+                        <div id="sizeContainer" class="flex flex-wrap gap-2 max-w-md w-full">
+                            <!-- Size Button Items -->
+                            <button
+                                class="size-btn flex-1 min-w-12 h-10 flex items-center justify-center bg-transparent border border-cream-6/40 text-navy font-mono text-xs font-bold uppercase hover:border-navy transition-colors cursor-pointer">S</button>
+                            <button
+                                class="size-btn flex-1 min-w-12 h-10 flex items-center justify-center bg-navy-9 border border-navy-9 text-paper font-mono text-xs font-bold uppercase cursor-pointer">M</button>
+                            <button
+                                class="size-btn flex-1 min-w-12 h-10 flex items-center justify-center bg-transparent border border-cream-6/40 text-navy font-mono text-xs font-bold uppercase hover:border-navy transition-colors cursor-pointer">L</button>
+                            <button
+                                class="size-btn flex-1 min-w-12 h-10 flex items-center justify-center bg-transparent border border-cream-6/40 text-navy font-mono text-xs font-bold uppercase hover:border-navy transition-colors cursor-pointer">XL</button>
+                            <button
+                                class="size-btn flex-1 min-w-12 h-10 flex items-center justify-center bg-transparent border border-cream-6/40 text-navy font-mono text-xs font-bold uppercase hover:border-navy transition-colors cursor-pointer">2X</button>
+                            <button
+                                class="size-btn flex-1 min-w-12 h-10 flex items-center justify-center bg-transparent border border-cream-6/40 text-navy font-mono text-xs font-bold uppercase hover:border-navy transition-colors cursor-pointer">3X</button>
+                        </div>
+                    </div>
+
+                    <div class="w-full flex flex-col gap-3 mb-10">
+                        <!-- Add To Bag Button -->
+                        <button
+                            class="w-full bg-honey text-navy-9 font-arch font-black text-sm sm:text-xs tracking-widest uppercase py-4 hover:bg-honey-6 hover:text-paper active:scale-[0.99] transition-all cursor-pointer">
+                            Add To Bag — $148.00
+                        </button>
+
+                        <!-- Hold At Store Protocol Button -->
+                        <button
+                            class="w-full bg-navy-9 text-paper font-arch font-black text-sm sm:text-xs tracking-widest uppercase py-4 hover:bg-navy-5 active:scale-[0.99] transition-all cursor-pointer">
+                            Hold At The Store · Free 48 Hrs
+                        </button>
+                    </div>
+
+                    <!-- SEGMENTED DETAILS ACCORDIONS -->
+                    <div class="w-full border-t border-cream-6/20">
+
+                        <div class="accordion-item w-full border-b border-cream-6/20 py-4">
+                            <div
+                                class="accordion-header flex justify-between items-center w-full cursor-pointer select-none">
+                                <span class="font-arch text-navy font-bold text-xs tracking-widest uppercase">Details &
+                                    Fit</span>
+                                <span class="accordion-icon font-mono text-navy font-bold text-sm select-none">—</span>
+                            </div>
+                            <div
+                                class="accordion-content transition-all duration-300 ease-in-out overflow-hidden max-h-none">
+                                <p class="font-dm text-navy-3 text-xs leading-relaxed max-w-xl pt-3 pb-1">
+                                    True to size. Model is 6'1" in a Medium. Snap front, ribbed collar and cuffs,
+                                    two-pocket.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item w-full border-b border-cream-6/20 py-4">
+                            <div
+                                class="accordion-header flex justify-between items-center w-full cursor-pointer select-none group">
+                                <span
+                                    class="font-arch text-navy font-bold text-xs tracking-widest uppercase group-hover:text-honey transition-colors">Pickup
+                                    & Shipping</span>
+                                <span class="accordion-icon font-mono text-navy font-bold text-sm select-none">+</span>
+                            </div>
+                            <div class="accordion-content transition-all duration-300 ease-in-out overflow-hidden max-h-0"
+                                style="max-height: 0px;">
+                                <p class="font-dm text-navy-3 text-xs leading-relaxed max-w-xl pt-3 pb-1">
+                                    Free standard shipping on orders over $150. Curbside pickup available at our 7 Mile
+                                    counter within 2 hours.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item w-full border-b border-cream-6/20 py-4">
+                            <div
+                                class="accordion-header flex justify-between items-center w-full cursor-pointer select-none group">
+                                <span
+                                    class="font-arch text-navy font-bold text-xs tracking-widest uppercase group-hover:text-honey transition-colors">Returns</span>
+                                <span class="accordion-icon font-mono text-navy font-bold text-sm select-none">+</span>
+                            </div>
+                            <div class="accordion-content transition-all duration-300 ease-in-out overflow-hidden max-h-0"
+                                style="max-height: 0px;">
+                                <p class="font-dm text-navy-3 text-xs leading-relaxed max-w-xl pt-3 pb-1">
+                                    30-day exchange window for all unworn apparel layers. Sale items bought are final
+                                    return protocols.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- JBEES PROMISE BRAND BLOCK -->
+                    <div class="w-full bg-white border-l-4 border-honey p-6 mt-8 shadow-xs">
+                        <span
+                            class="font-arch text-honey-6 font-black text-[10px] tracking-widest uppercase block mb-1">
+                            The Jbees Promise
+                        </span>
+                        <p class="font-dm text-navy text-xs leading-relaxed">
+                            Bought it, didn't love it? Bring it back to the counter. We know your name, not just your
+                            order number.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer
+            class="w-screen bg-navy-9 text-paper pt-16 pb-8 px-6 md:px-16 border-t border-cream-6/10 flex justify-center items-center">
+            <div class="w-full max-w-7xl flex flex-col">
+
+                <!-- TOP MAIN FOOTER CONTENT COLUMNS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 mb-16">
+
+                    <!-- COLUMN 1 -->
+                    <div class="lg:col-span-5 flex flex-col items-start text-left">
+                        <h2 class="font-anton text-3xl md:text-4xl uppercase tracking-wider mb-4 text-paper">
+                            Jbees Detroit
+                        </h2>
+                        <p class="font-dm text-navy-1 text-sm leading-relaxed max-w-sm">
+                            Fresh is a Detroit tradition. Est. 2005 at 7 Mile & Gratiot.
+                        </p>
+                        <!-- SOCIAL MEDIA VECTOR ICON TRAY -->
+                        <div class="flex items-center gap-4 text-navy-1 mt-6">
+                            <!-- Instagram -->
+                            <a href="#" class="hover:text-honey transition-colors" aria-label="Instagram">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <!-- Facebook -->
+                            <a href="#" class="hover:text-honey transition-colors" aria-label="Facebook">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                            <!-- TikTok / Custom Abstract Music Note Shape -->
+                            <a href="#" class="hover:text-honey transition-colors" aria-label="TikTok">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN 2 -->
+                    <div class="lg:col-span-2 flex flex-col items-start text-left">
+                        <h4 class="font-arch text-honey font-bold text-xs tracking-[0.2em] uppercase mb-4">
+                            Shop
+                        </h4>
+                        <ul class="flex flex-col gap-2.5 font-dm text-sm text-navy-1">
+                            <li><a href="#" class="hover:text-honey transition-colors">New arrivals</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Brands</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Denim</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Footwear</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- COLUMN 3 -->
+                    <div class="lg:col-span-2 flex flex-col items-start text-left">
+                        <h4 class="font-arch text-honey font-bold text-xs tracking-[0.2em] uppercase mb-4">
+                            Store
+                        </h4>
+                        <ul class="flex flex-col gap-2.5 font-dm text-sm text-navy-1">
+                            <li><a href="#" class="hover:text-honey transition-colors">Visit us</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Holds & layaway</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Returns</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- COLUMN 4 -->
+                    <div class="lg:col-span-3 flex flex-col items-start text-left">
+                        <h4 class="font-arch text-honey font-bold text-xs tracking-[0.2em] uppercase mb-4">
+                            Connect
+                        </h4>
+                        <ul class="flex flex-col gap-2.5 font-dm text-sm text-navy-1 mb-5">
+                            <li><a href="#" class="hover:text-honey transition-colors">Instagram</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Text club</a></li>
+                            <li><a href="#" class="hover:text-honey transition-colors">Journal</a></li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="w-full border-t border-cream-6/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[11px] text-navy-3 tracking-widest uppercase">
+                    <!-- Left Info -->
+                    <div>
+                        © 2026 HIA INC. &nbsp;·&nbsp; JBEES DETROIT
+                    </div>
+                    <!-- Right Info -->
+                    <div class="text-center sm:text-right">
+                        14469 GRATIOT AVE &nbsp;·&nbsp; DETROIT MI
+                    </div>
+                </div>
+
+            </div>
+        </footer>
+
+    </div>
+
+
+
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const mainProductImage = document.getElementById("mainProductImage");
+            const thumbnailContainer = document.getElementById("thumbnailContainer");
+
+            if (thumbnailContainer && mainProductImage) {
+                const thumbnails = thumbnailContainer.querySelectorAll(".thumb-item");
+
+                thumbnails.forEach((selectedThumb) => {
+                    selectedThumb.addEventListener("click", () => {
+                        // Find the img element inside the clicked thumbnail
+                        const insideImage = selectedThumb.querySelector("img");
+                        if (insideImage) {
+                            mainProductImage.src = insideImage.src;
+                        }
+
+                        thumbnails.forEach((thumb) => {
+                            thumb.classList.remove("border-2", "border-honey");
+                            thumb.classList.add("border", "border-cream-6/20");
+                        });
+
+                        selectedThumb.classList.remove("border", "border-cream-6/20");
+                        selectedThumb.classList.add("border-2", "border-honey");
+                    });
+                });
+            }
+
+            const sizeContainer = document.getElementById("sizeContainer");
+
+            if (sizeContainer) {
+                const sizeButtons = sizeContainer.querySelectorAll(".size-btn");
+
+                sizeButtons.forEach((selectedBtn) => {
+                    selectedBtn.addEventListener("click", () => {
+                        sizeButtons.forEach((btn) => {
+                            btn.classList.remove("bg-navy-9", "border-navy-9", "text-paper");
+                            btn.classList.add("bg-transparent", "border-cream-6/40", "text-navy", "hover:border-navy");
+                        });
+
+                        selectedBtn.classList.remove("bg-transparent", "border-cream-6/40", "text-navy", "hover:border-navy");
+                        selectedBtn.classList.add("bg-navy-9", "border-navy-9", "text-paper");
+                    });
+                });
+            }
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+            const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+            accordionHeaders.forEach((header) => {
+                header.addEventListener("click", () => {
+                    const parentItem = header.parentElement;
+                    const contentBlock = parentItem.querySelector(".accordion-content");
+                    const iconMarker = header.querySelector(".accordion-icon");
+
+                    // Handle the first tab's initial state transition fluidly
+                    if (contentBlock.classList.contains("max-h-none")) {
+                        contentBlock.style.maxHeight = contentBlock.scrollHeight + "px";
+                        contentBlock.classList.remove("max-h-none");
+                        // Force browser reflow computation before applying the new closure height logic
+                        contentBlock.offsetHeight;
+                    }
+
+                    // Check if this container block is hidden or set to zero dimensions
+                    const isCurrentlyClosed = contentBlock.classList.contains("max-h-0") || contentBlock.style.maxHeight === "0px";
+
+                    if (isCurrentlyClosed) {
+                        contentBlock.classList.remove("max-h-0");
+                        contentBlock.style.maxHeight = contentBlock.scrollHeight + "px";
+                        iconMarker.textContent = "—";
+                    } else {
+                        contentBlock.style.maxHeight = "0px";
+                        iconMarker.textContent = "+";
+
+                        setTimeout(() => {
+                            if (contentBlock.style.maxHeight === "0px") {
+                                contentBlock.classList.add("max-h-0");
+                            }
+                        }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
